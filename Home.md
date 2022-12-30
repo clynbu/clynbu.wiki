@@ -1,5 +1,5 @@
 ## Project
-* [[About the project]]
+* [[About|about_project]]
 * [[Homepage]]
 * [[TODO|todo]]
 * [[Finances|finances]]
