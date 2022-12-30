@@ -1,5 +1,5 @@
 ## Prerrequisites
-* A supported operating system: Windows or Linux
+* A supported operating system: Windows or Linux (don't own a Mac)
 * Installed development libraries
     * autoconf https://www.gnu.org/software/autoconf/
     * automake https://www.gnu.org/software/automake/
