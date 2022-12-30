@@ -21,7 +21,7 @@ This list aims to fully document differences with the Synfig project
 
 * Building with the autotools is non-recursive. This speeds up building and avoids building errors.
 
-# configure.ac has been throughly commented
+# configure.ac has been throughly commented. Developers are not bound to be editing this file often, so it's easy to forget how to work with it
 
 * Append SHA1 commit to configure script revision
 
