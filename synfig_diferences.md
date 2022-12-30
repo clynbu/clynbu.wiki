@@ -17,9 +17,9 @@ This list aims to fully document differences with the Synfig project
 
 * Installing dependencies falls on the developer. Documentation is provided instead of pre-made shell scripts. Automated modification of systems is dangerous even without malice, as everyone makes mistakes; big projects who use scripts have many reviewers and defined procedures that minimize risk. Maintaining scripts consume resources better spent in other areas
 
-* Building with the autotools is done separatedly from the source (an out of source build). This keeps the source directory clean.
+* Building with the autotools is done separatedly from the source (an out of source build). This keeps the source directory clean
 
-* Building with the autotools is non-recursive. This speeds up building and avoids building errors.
+* Building with the autotools is non-recursive. This speeds up building and avoids building errors
 
 * configure.ac has been throughly commented. Developers are not bound to be editing this file often, so it's easy to forget how to work with it
 
