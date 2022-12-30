@@ -8,6 +8,12 @@ This list aims to fully document differences with the Synfig project
 
 * Developer documentation is hosted in this wiki, instead of readthedocs.org . The reason is that the original setup requires git usage and waiting for pulls to be reviewed, but development documentation does not benefit from those barriers
 
+### Building
+
 * The only supported building tools are the autotools, instead of also supporting CMake. Maintenance of multiple build systems requires more resources, the autotools check for features not versions, and CMake's biggest benefit is just Visual Studio support, which can be given through other means and there are dozens of alternatives. Also, verbose mode with Ninja also didn't work on my MSYS2 installation for unknown reasons
 
 * Installing dependencies falls on the developer. Documentation is provided instead of pre-made shell scripts. Automated modification of systems is dangerous even without malice, as everyone makes mistakes; big projects who use scripts have many reviewers and defined procedures that minimize risk. Maintaining scripts consume resources better spent in other areas
+
+* Building with the autotools is done separatedly from the source (an out of source build). This keeps the source directory clean.
+
+* Building with the autotools is non-recursive. This speeds up building and avoids building errors.
