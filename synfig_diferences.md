@@ -1,5 +1,11 @@
 This list aims to fully document differences with the Synfig project
 
+## Core
+
+## Studio
+
+## Development
+
 * Developer documentation is hosted in this wiki, instead of readthedocs.org . The reason is that the original setup requires git usage and waiting for pulls to be reviewed, but development documentation does not benefit from those barriers
 
 * The only supported building tools are the autotools, instead of also supporting CMake. Maintenance of multiple build systems require more resources, the autotools check for features not versions, and CMake's biggest benefit is just Visual Studio support, which can be given through other means and there are dozens of alternatives. Also, verbose mode with Ninja also didn't work on my MSYS2 installation for unknown reasons
