@@ -1,12 +1,18 @@
-Synfig uses scripts to 'prepare the environment'. I don't like how it's recommended to run those scripts without looking at what's going on; additionally it seems excessive for dev support. Only reason to do this is for automatic deployment... which may be happening but no one is told about it. Maybe Docker? Docker uses a Dockerfile to build a Docker Image, which is placed in a Docker container.
+## Project
+* [[About the project]]
+* [[Homepage]]
+* [[TODO|todo]]
+* [[Finances|finances]]
+* [[Similar software]]
 
-In the docs
-* 1-setup-linux-native.sh
-* 1-setup-osx-brew.sh
-* 1-setup-windows-msys2.sh
+## Software
+* [[Source code file structure|source_files]]
+* [[Building|building]]
 
-Other files
-* 1-install-vcpkg.bat (2 lines)
-* 1-setup-nix.sh (4 years old)
-
-All of these seem to be installs. I should just ax all these files and replace them with docs.
+## Contributor documentation
+* [[About this wiki]]
+* [[How to contribute to the software]]
+* [[How to contribute to the user manual]]
+* [[How to give ideas or report bugs]]
+* [[How to help users]]
+* [[How to promote the project]]
