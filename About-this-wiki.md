@@ -1,5 +1,6 @@
-## Toolset
+## Guidelines
 * Markdown only
+* Avoid abbreviations
 
 ## Modification workflow
 * To update information, or fix a mistake, just do it
