@@ -1,5 +1,8 @@
 This list aims to fully document differences with the Synfig project
 
+## General
+* URL references switched to Clynbu, except where referring to the original Synfig
+
 ## Core
 
 ## Studio
@@ -17,3 +20,9 @@ This list aims to fully document differences with the Synfig project
 * Building with the autotools is done separatedly from the source (an out of source build). This keeps the source directory clean.
 
 * Building with the autotools is non-recursive. This speeds up building and avoids building errors.
+
+# configure.ac has been throughly commented
+
+* Append SHA1 commit to configure script revision
+
+* Use C++ 20 compiler without GNU extensions
