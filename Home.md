@@ -9,6 +9,7 @@
 ## Software
 * [[Source code file structure|source_files]]
 * [[Building|building]]
+* [[Code style|code_style]]
 
 ## Contributor documentation
 * [[About this wiki]]
