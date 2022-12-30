@@ -23,6 +23,6 @@ This list aims to fully document differences with the Synfig project
 
 * configure.ac has been throughly commented. Developers are not bound to be editing this file often, so it's easy to forget how to work with it
 
-* Append SHA1 commit to configure script revision
+* Append SHA1 commit to configure script revision. Serves as versioning for the configure.ac file, and since the functionality is available, why not use it?
 
-* Use C++ 20 compiler without GNU extensions
+* Use C++ 20 compiler without GNU extensions, to allow use of new language features and avoid vendor lock-in
