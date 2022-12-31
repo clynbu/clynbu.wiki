@@ -9,7 +9,7 @@ The configure.ac and makefile.am files are not expected to be modified
 Regardless here's a process overview:
 
 1. Autoconf takes the 'configure.ac' text file, and produces the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro (text to be replaced according to a pattern) processor.
-2. 
+2. The 'configure' script is run. When generated with autoconf (other projects may write theirs manually), the script will have a set of options that can be seen by running 'configure --help'. Options related to specific software are documented in the README file in the same directory.
 
 The configure.ac and makefile.am files are throughly commented, so with support of the linked references anyone should be able to adjust the build system. If any difficulties arise, please let us know in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
 
