@@ -33,5 +33,4 @@ Broadly speaking, the changes are that building process is simpler and documente
     * Use C++ 20 compiler without GNU extensions, to allow use of new language features and avoid vendor lock-in
     * Prefer explicit arguments instead of implicit defaults. There's no guarantee developers will know the defaults
     * Removed unnecessary lines, such as repeated macros or non-working tests
-    * Do not use AC_ prefix for custom macros, as per the autoconf manual recommendation
 
