@@ -1,6 +1,6 @@
 This list aims to fully document differences with the Synfig project
 
-Some changes break compatibility without warning, so they are not suited for an already established project like Synfig. If this happens, please let us know on the [Development Forum](https://github.com/clynbu/clynbu/discussions) to find a solution that is satisfactory for all involved parties
+Some changes break compatibility without warning, so they are not suited for an already established project like Synfig. If a change is seen as harmful, please let us know on the [Development Forum](https://github.com/clynbu/clynbu/discussions) to find a solution that is satisfactory for all involved parties
 
 ## General
 * URL references switched to Clynbu, except where referring to the original Synfig
