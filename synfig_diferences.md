@@ -25,5 +25,5 @@ This list aims to fully document differences with the Synfig project
     * Extensive comments added. Developers are not bound to be editing this file often, so it's easy to forget how it works
     * Append SHA1 commit to configure script revision. Serves as versioning for the configure.ac file, and since the functionality is available, why not use it?
     * Use C++ 20 compiler without GNU extensions, to allow use of new language features and avoid vendor lock-in
-    * Removed repeated macros
+    * Removed unnecessary lines, such as repeated macros or non-working tests
     * Do not use AC_ prefix for custom macros, as per the autoconf manual recommendation
