@@ -19,6 +19,7 @@ The configure.ac and makefile.am files are throughly commented, so with support 
 * [Autoconf Homepage](https://www.gnu.org/software/autoconf/)
 * [Autoconf Macro Archive](https://www.gnu.org/software/autoconf-archive/index.html)
 * [The Basics of Autotools - Gentoo Development Guide](https://devmanual.gentoo.org/general-concepts/autotools/index.html)
+* [Best practices with autotools - Linux.com](https://www.linux.com/news/best-practices-autotools/)
 * [Russ' Build System Coding Style](https://www.eyrie.org/~eagle/notes/style/build.html)
 
 If a useful reference is removed or outdated, first try to find a replacement with the useful information. If none is found, use the [Internet Archive's Wayback Machine](https://archive.org/web/). If it's not archived, discuss a possible removal on the [Developer Wiki Forum](https://github.com/clynbu/clynbu/discussions/categories/developer-wiki), and feel free to to ask for recommendations of updated references in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
