@@ -13,6 +13,8 @@ Some changes break compatibility without warning, so they are not suited for an 
 
 * Developer documentation is hosted in this wiki, instead of readthedocs.org . The reason is that the original setup requires git usage and waiting for pulls to be reviewed, but development documentation does not benefit from those barriers
 
+* Trailing tab/space removal
+
 ### Building
 
 Broadly speaking, the changes are that building process is simpler and documented for newcomers. This may have been achieved through the removal of of features
@@ -32,3 +34,4 @@ Broadly speaking, the changes are that building process is simpler and documente
     * Prefer explicit arguments instead of implicit defaults. There's no guarantee developers will know the defaults
     * Removed unnecessary lines, such as repeated macros or non-working tests
     * Do not use AC_ prefix for custom macros, as per the autoconf manual recommendation
+
