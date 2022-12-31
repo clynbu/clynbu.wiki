@@ -4,7 +4,7 @@
 * [[TODO|todo]]
 * [[Finances|finances]]
 * [[Similar software]]
-* [[Concrete differences from Synfig|synfig_diferences]]
+* [[Concrete differences from Synfig|synfig_differences]]
 
 ## Software
 * [[Source code file structure|source_files]]
