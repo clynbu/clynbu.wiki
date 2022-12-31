@@ -1,4 +1,4 @@
-This list aims to fully document differences with the Synfig project
+This list aims to fully document differences with the Synfig project. Some changes break compatibility without warning, so they are not suited for an already established project like Synfig.
 
 ## General
 * URL references switched to Clynbu, except where referring to the original Synfig
