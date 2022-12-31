@@ -13,9 +13,11 @@ Regardless here's a process overview:
 
 The configure.ac and makefile.am files are throughly commented, so with support of the linked references anyone should be able to adjust the build system. If any difficulties arise, please let us know in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
 
+
 ### References
 
 * [Autoconf Homepage](https://www.gnu.org/software/autoconf/)
 * [Autoconf Macro Archive](https://www.gnu.org/software/autoconf-archive/index.html)
 
+If a useful reference is removed or outdated, first try to find a suitable replacement. If none is found, use the [Internet Archive's Wayback Machine](https://archive.org/web/). If it's not archived, discuss a possible removal on the [Developer Wiki Forum](https://github.com/clynbu/clynbu/discussions/categories/developer-wiki)
 I've decided against including tutorials for the autotools here, because they'll get outdated over time and the build system is not meant to have frequent overhauls. Feel free to ask for recommendations of updated tutorials in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
