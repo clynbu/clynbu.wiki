@@ -15,8 +15,9 @@ This is the process to setup the build system in the absence of generated files:
 
 1. Enter the directory 'autobuild'
 2. Run 'aclocal'. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of autoconf in an 'aclocal.m4' file
-3. Run 'autoconf'. Autoconf takes the 'configure.ac' text file, and produces the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor
-4. Run 'automake'. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. The 'Makefile.am' is composed by variable definitions and rules, which are processed using perl
+3. Run 'automake --add-missing'. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. The 'Makefile.am' is composed by variable definitions and rules, which are processed using perl. Automake has optional dependencies according to what you request from it, and while these come from separate projects, Automake is distributed with them and they are added to a build system with '--add-missing'
+4. Run 'autoconf'. Autoconf takes the 'configure.ac' text file, and produces the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor
+
 5. The 'configure' script is run. When generated with autoconf (other projects may write theirs manually), the script will have a set of options that can be seen by running 'configure --help'. Options related to specific software are documented in the README file in the same directory
 
 With generated files present, to update the build system run 'autoreconf'. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project
