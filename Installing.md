@@ -1,4 +1,4 @@
-## How to build
+## How to install
 
 ### Linux prerequisites
 
@@ -17,6 +17,13 @@ From the base directory
 * Run 'configure', 'make' and 'make install'
 
 If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README file in the same directory. Make also has multiple possible targets, with the default being 'all'
+
+By default if you acquired the source from the repository you'll create a build optimized for debugging by default. If you acquired the source from a release tar file the default will be a build optimized for performance
+
+### Placing the software in your system
+This is what it's generally called installing.
+
+By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback from users less useful, in exchange for smaller executables in case you have significant space constraints
 
 ## Editing the build system
 
