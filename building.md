@@ -5,20 +5,21 @@ From the base directory
 
 ## Editing the build system
 
-The build system is based on the autotools: autoconf, automake, and libtool
+It is not expected that editing the build system is needed during core or studio development, however if you have to modify it, first you need to understand it:
 
-It is not expected that editing the build system is needed during core or studio development
-The configure.ac and makefile.am files are not expected to be modified
+The build system is requires the GNU Autotools: Autoconf, Automake, and Libtool
 
-Regardless here's a process overview, as if you were setting the build system for the first time:
+The files is in the directory 'autobuild'. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'aclocal.m4' and 'configure' are distributed under version control for convenience
+
+This is the process to setup the build system for the first time:
 
 1. Enter the directory 'autobuild'
 2. Run 'aclocal'. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of autoconf in an 'aclocal.m4' file
 3. Run 'autoconf'. Autoconf takes the 'configure.ac' text file, and produces the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor
-3. The 'configure' script is run. When generated with autoconf (other projects may write theirs manually), the script will have a set of options that can be seen by running 'configure --help'. Options related to specific software are documented in the README file in the same directory
+4. Run 'automake'. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. The 'Makefile.am' is composed by variable definitions and rules, which are processed using perl
+5. The 'configure' script is run. When generated with autoconf (other projects may write theirs manually), the script will have a set of options that can be seen by running 'configure --help'. Options related to specific software are documented in the README file in the same directory
 
-The configure.ac and makefile.am files are throughly commented, so with support of the linked references anyone should be able to adjust the build system. If any difficulties arise, please let us know in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
-
+The configure.ac and Makefile.am files are throughly commented, so with support of the linked references anyone should be able to adjust the build system. If any difficulties arise, please let us know in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
 
 ### References
 
