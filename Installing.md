@@ -4,7 +4,7 @@
 
 ### Windows prerequisites
 1. Install MSYS2 from https://www.msys2.org/
-2. Open a MSYS2 MSYS shell and execute 'pacman -Syuu' until no new updates are found
+2. Open a MSYS2 MSYS shell and execute repeatedly 'pacman -Syuu' until no new updates are found
 3. Open a MSYS2 MinGW shell (64-bit version preferred)
 4. Follow the Compiling and linking instructions inside the MSYS2 MingGW shell
 5. Regularly maintain your MSYS2 installation
