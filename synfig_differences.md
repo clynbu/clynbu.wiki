@@ -19,7 +19,7 @@ Some changes break compatibility without warning, so they are not suited for an 
 
 Broadly speaking, the changes are that building process is simpler and documented for newcomers. This may have been achieved through the removal of of features
 
-* The only supported building tools are the autotools, instead of also supporting CMake. Maintenance of multiple build systems requires more resources, the autotools check for features not versions, and CMake's biggest benefit is just Visual Studio support, which can be given through other means and there are dozens of alternatives. Also, verbose mode with Ninja also didn't work on coz's MSYS2 installation for unknown reasons
+* The only supported building tools are the autotools, instead of also supporting CMake. Maintenance of multiple build systems requires more resources, the autotools check for features not versions, support more systems, and CMake's biggest benefit is Visual Studio support by default, which can be given through other means and there are dozens of alternatives. Also, verbose mode with Ninja also didn't work on coz's MSYS2 installation for unknown reasons
 
 * Installing dependencies falls on the developer. Documentation is provided instead of pre-made shell scripts. Automated modification of systems is dangerous even without malice, as everyone makes mistakes; big projects who use scripts have many reviewers and defined procedures that minimize risk. Maintaining scripts consume resources better spent in other areas
 
