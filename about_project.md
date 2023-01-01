@@ -3,3 +3,5 @@
 * Breaking compatibility is not a barrier to improvements
 ### Documentation
 * Date of last modification should be visible on the same page as the information
+## Why 'clynbu'?
+Don't read too much into it. coz even thinks it's ugly and bound to change in the future
