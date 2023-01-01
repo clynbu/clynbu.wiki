@@ -10,10 +10,11 @@ The build system is based on the autotools: autoconf, automake, and libtool
 It is not expected that editing the build system is needed during core or studio development
 The configure.ac and makefile.am files are not expected to be modified
 
-Regardless here's a process overview:
+Regardless here's a process overview, as if you were setting the build system for the first time:
 
 1. Enter the directory 'autobuild'
-2. Run 'autoconf'. Autoconf takes the 'configure.ac' text file, and produces the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro (text to be replaced according to a pattern) processor
+2. Run 'aclocal'. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of autoconf in an 'aclocal.m4' file
+3. Run 'autoconf'. Autoconf takes the 'configure.ac' text file, and produces the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor
 3. The 'configure' script is run. When generated with autoconf (other projects may write theirs manually), the script will have a set of options that can be seen by running 'configure --help'. Options related to specific software are documented in the README file in the same directory
 
 The configure.ac and makefile.am files are throughly commented, so with support of the linked references anyone should be able to adjust the build system. If any difficulties arise, please let us know in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
@@ -27,5 +28,6 @@ The configure.ac and makefile.am files are throughly commented, so with support 
 * [Best practices with autotools - Linux.com](https://www.linux.com/news/best-practices-autotools/)
 * [Russ' Build System Coding Style](https://www.eyrie.org/~eagle/notes/style/build.html)
 * https://stackoverflow.com/questions/10220946/pkg-check-modules-considered-harmful
+* [Automake Homepage](https://www.gnu.org/software/automake/)
 
 If a useful reference is removed or outdated, first try to find a replacement with the useful information. If none is found, use the [Internet Archive's Wayback Machine](https://archive.org/web/). If it's not archived, discuss a possible removal on the [Developer Wiki Forum](https://github.com/clynbu/clynbu/discussions/categories/developer-wiki), and feel free to to ask for recommendations of updated references in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
