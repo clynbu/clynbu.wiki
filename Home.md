@@ -8,7 +8,7 @@
 
 ## Software
 * [[Source code file structure|source_files]]
-* [[Building|building]]
+* [[Installing|installing]]
 * [[Code style|code_style]]
 
 ## Contributor documentation
