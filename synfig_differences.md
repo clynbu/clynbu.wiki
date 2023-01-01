@@ -34,3 +34,5 @@ Broadly speaking, the changes are that building process is simpler and documente
     * Prefer explicit arguments instead of implicit defaults. There's no guarantee developers will know the defaults
     * Removed unnecessary lines, such as repeated macros or non-working tests
 
+* Updated ax_cxx_compile_stdcxx.m4
+
