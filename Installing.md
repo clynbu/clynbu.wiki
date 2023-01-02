@@ -11,12 +11,14 @@
 
 ### Install dependencies
 
-### Compiling and linking
+### Compiling and linking (building)
 From the base directory
 * Enter the directory 'autobuild'
-* Run 'configure', 'make' and 'make install'
+* Run 'configure', 'make -jrR' and 'make install'
 
 If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README file in the same directory. Make also has multiple possible targets, with the default being 'all'
+
+The make argument '-j' runs as many parallel instances as possible, speeding the process, but may cause problems due to file locking in some setups, for example, if building inside network directories. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
 By default if you acquired the source from the repository you'll create a build optimized for debugging by default. If you acquired the source from a release file the default will be a build optimized for performance
 
