@@ -4,29 +4,35 @@
 
 ## From source
 
+### Quick building
+If you'd prefer to run commands without understanding them at your own risk, you may run './configure & make & make install'
+
 ### Linux prerequisites
 
 ### Windows prerequisites
-1. Install MSYS2 from https://www.msys2.org/
+1. Install [MSYS2](https://www.msys2.org/)
 2. Open a MSYS2 MSYS shell and execute repeatedly 'pacman -Syuu' until no new updates are found
 3. Open a MSYS2 MinGW shell (64-bit version preferred)
 4. Follow the Compiling and linking instructions inside the MSYS2 MingGW shell
 5. Regularly maintain your MSYS2 installation
 
 ### Install dependencies
-* Autoconf
-* Automake
+* [Autoconf](https://www.gnu.org/software/autoconf/)
+* [Automake](https://www.gnu.org/software/automake/)
 
 * Optional
-    * ccache ( recommended for building if developing ) 
+    * [ccache](https://ccache.dev/) ( recommended for building if developing ) 
 
 ### Obtaining the source
 For development it's best to get the source from the repo through Git. If you want to build the software for end-users, it will be easier if the source is acquired from the tar archive release
 
 ### Compiling and linking (building)
 From the base directory
-* Enter the directory 'autobuild'
-* Run 'configure', 'make -j $(('nproc'+1)) -rR' and 'make install'
+1. Enter the directory 'autobuild'
+2. Run 'configure CXX="ccache g++"'
+3. Run 'make -j $(('nproc'+1)) -rR'
+
+'CXX="ccache g++"' is needed if ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
 The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
@@ -34,8 +40,16 @@ If you want a non-standard setup, the 'configure' script has generic options tha
 
 By default if you acquired the source from the repository you'll create a build optimized for debugging by default. If you acquired the source from a release tar archive the default will be a build optimized for performance
 
+After building, you should be able to run the software, and this should suffice for development; however if the software is built with end users as the goal, continue with the next step
+
 ### Placing the software in your system
-By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback from users less useful, in exchange for smaller executables in case you have significant space constraints
+
+* Run 'make install'
+
+By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
+
+### Incremental builds
+If you have built the software then modified the source without modifying files in the 'autobuild' directory, you can just run 'make & make install'
 
 ## Editing the build system
 
@@ -58,6 +72,7 @@ Our 'configure.ac' and 'Makefile.am' files are throughly commented, so with supp
 
 ### References
 
+* [MSYS2 Homepage](https://www.msys2.org/)
 * [Autoconf Homepage](https://www.gnu.org/software/autoconf/)
 * [Autoconf Macro Archive](https://www.gnu.org/software/autoconf-archive/index.html)
 * [The Basics of Autotools - Gentoo Development Guide](https://devmanual.gentoo.org/general-concepts/autotools/index.html)
@@ -66,5 +81,6 @@ Our 'configure.ac' and 'Makefile.am' files are throughly commented, so with supp
 * https://stackoverflow.com/questions/10220946/pkg-check-modules-considered-harmful
 * [Automake Homepage](https://www.gnu.org/software/automake/)
 * [Make Homepage](https://www.gnu.org/software/make/)
+* [Ccache Homepage](https://ccache.dev/)
 
 If a useful reference is removed or outdated, first try to find a replacement with the useful information. If none is found, use the [Internet Archive's Wayback Machine](https://archive.org/web/). If it's not archived, discuss a possible removal on the [Developer Wiki Forum](https://github.com/clynbu/clynbu/discussions/categories/developer-wiki), and feel free to to ask for recommendations of updated references in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
