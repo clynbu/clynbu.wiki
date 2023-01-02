@@ -18,7 +18,7 @@ From the base directory
 
 If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README file in the same directory. Make also has multiple possible targets, with the default being 'all'
 
-By default if you acquired the source from the repository you'll create a build optimized for debugging by default. If you acquired the source from a release tar file the default will be a build optimized for performance
+By default if you acquired the source from the repository you'll create a build optimized for debugging by default. If you acquired the source from a release file the default will be a build optimized for performance
 
 ### Placing the software in your system
 This is what it's generally called installing.
@@ -31,14 +31,14 @@ It is not expected that editing the build system is needed during core or studio
 
 The build system is requires the GNU Autotools: Autoconf, Automake, and Libtool
 
-The files are in the directory 'autobuild'. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'aclocal.m4' and 'configure' are also in our official repository for convenience
+The files are in the directory 'autobuild' of the repository, and are not included in source releases. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are in the source release, but also in the repository for convenience. Other generated files ('aclocal.m4', 'config.guess', 'config.sub', 'install-sh', and 'missing') need to be built
 
 This is the process to setup the build system in the absence of generated files:
 
 1. Enter the directory 'autobuild'
-2. Run 'aclocal'. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of autoconf in an 'aclocal.m4' file
-3. Run 'autoconf'. Autoconf takes the 'configure.ac' text file, and produces the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
-4. Run 'automake --add-missing'. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake has optional dependencies according to what you request from it, and while these come from other projects, Automake is distributed with them and are added by '--add-missing'
+2. Run 'aclocal'. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file
+3. Run 'autoconf'. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
+4. Run 'automake --add-missing'. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing'
 
 With generated files present, to update the build system run 'autoreconf'. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project
 
