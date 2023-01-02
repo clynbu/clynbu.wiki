@@ -5,7 +5,7 @@
 ## From source
 
 ### Quick building
-If you'd prefer to run commands without understanding them at your own risk, you may run './configure & make & make install'
+If want to run commands blindly at your own risk, you may run './configure & make & make install'
 
 ### Linux prerequisites
 
