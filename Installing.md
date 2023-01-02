@@ -1,4 +1,8 @@
-## How to install
+# How to install
+
+## From binaries
+
+## From source
 
 ### Linux prerequisites
 
@@ -10,6 +14,11 @@
 5. Regularly maintain your MSYS2 installation
 
 ### Install dependencies
+* Autoconf
+* Automake
+
+* Optional
+    * ccache ( recommended for building if developing ) 
 
 ### Obtaining the source
 For development it's best to get the source from the repo through Git. If you want to build the software for end-users, it will be easier if the source is acquired from the tar archive release
