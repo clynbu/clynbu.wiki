@@ -1,5 +1,5 @@
 
-Synfig uses scripts to 'prepare the environment'. I don't like how it's recommended to run those scripts without looking at what's going on; additionally it seems excessive for dev support. Only reason to do this is for automatic deployment... which may be happening but no one is told about it. Maybe Docker? Docker uses a Dockerfile to build a Docker Image, which is placed in a Docker container.
+Synfig uses scripts to 'prepare the environment'. I don't like how it's recommended to run those scripts without looking at what's going on; additionally it seems excessive for devs to support unlimited different configurations when it would be painless for users to change the building/install process by themselves. Only reason to do this is for automatic deployment... and for those a simple script that just copies the behavior explained in the docs can be provided. Maybe Docker? Docker uses a Dockerfile to build a Docker Image, which is placed in a Docker container.
 
 In the docs
 * 1-setup-linux-native.sh
