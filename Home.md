@@ -10,6 +10,7 @@
 * [[Source repository file organization|repo_organization]]
 * [[Installing|installing]]
 * [[Code style|code_style]]
+* [[Syncronizing with Synfig|sync_synfig]]
 
 ## Contributor documentation
 * [[About this wiki]]
