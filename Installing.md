@@ -11,16 +11,19 @@
 
 ### Install dependencies
 
+### Obtaining the source
+For development it's best to get the source from the repo through Git. If you want to build the software for end-users, it will be easier if the source is acquired from the tar archive release
+
 ### Compiling and linking (building)
 From the base directory
 * Enter the directory 'autobuild'
-* Run 'configure', 'make -jrR' and 'make install'
+* Run 'configure', 'make -j $(('nproc'+1)) -rR' and 'make install'
 
-If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README file in the same directory. Make also has multiple possible targets, with the default being 'all'
+The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
-The make argument '-j' runs as many parallel instances as possible, speeding the process, but may cause problems due to file locking in some setups, for example, if building inside network directories. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
+If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README file in the same directory. Make also has multiple possible targets, with the default being 'all'. If you want your system to be responsive while compiling, you may want to use 'nproc'-1 instead, to keep one free CPU core
 
-By default if you acquired the source from the repository you'll create a build optimized for debugging by default. If you acquired the source from a release file the default will be a build optimized for performance
+By default if you acquired the source from the repository you'll create a build optimized for debugging by default. If you acquired the source from a release tar archive the default will be a build optimized for performance
 
 ### Placing the software in your system
 This is what it's generally called installing.
