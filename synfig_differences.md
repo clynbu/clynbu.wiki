@@ -13,6 +13,8 @@ Some changes break compatibility without warning, so they are not suited for an 
 
 * Developer documentation is hosted in this wiki, instead of readthedocs.org . The reason is that the original setup requires git usage and waiting for pulls to be reviewed, but development documentation does not benefit from those barriers
 
+* The main repository is organized by placing each software in it's own repo and pointing at it. This makes it easier to work with each component independently, for example if the ETL, core and studio are separate packages in a distro
+
 * Trailing tab/space removal
 
 ### Building
@@ -25,7 +27,7 @@ Broadly speaking, the changes are that building process is simpler and documente
 
 * Building with the autotools is done separatedly from the source (an out of source build). This keeps the source directory clean
 
-* Building with the autotools is non-recursive. This speeds up building and avoids building errors
+* Building is non-recursive per software (ETL, core, studio). This speeds up building and prevents errors
 
 * configure.ac
     * Extensive comments added. Developers are not bound to be editing this file often, so it's easy to forget how it works
@@ -35,4 +37,3 @@ Broadly speaking, the changes are that building process is simpler and documente
     * Removed unnecessary lines, such as repeated macros or non-working tests
 
 * Updated ax_cxx_compile_stdcxx.m4
-
