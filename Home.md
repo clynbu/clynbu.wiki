@@ -7,7 +7,7 @@
 * [[Concrete differences from Synfig|synfig_differences]]
 
 ## Software
-* [[Source code file structure|source_files]]
+* [[Source repository file organization|repo_organization]]
 * [[Installing|installing]]
 * [[Code style|code_style]]
 
