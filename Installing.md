@@ -27,7 +27,7 @@ By default, a full install is performed. Alternatively a stripped install can be
 
 ## Editing the build system
 
-It is not expected that editing the build system is needed during core or studio development, however if you have to modify it, first you need to understand it:
+This is only expected if software distribution needs to be modified. However to edit the build system, first you need to understand it:
 
 The build system is requires the GNU Autotools: Autoconf, Automake, and Libtool
 
