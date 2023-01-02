@@ -24,7 +24,10 @@ If want to run commands blindly at your own risk, you may run './configure & mak
     * [ccache](https://ccache.dev/) ( recommended for building if developing ) 
 
 ### Obtaining the source
-For development it's best to get the source from the repo through Git. If you want to build the software for end-users, it will be easier if the source is acquired from the tar archive release
+For development it's best to get the source from the repo through Git by doing
+`git clone https://github.com/clynbu/clynbu-monorepo.git --recurse-submodules`
+
+If you want to build the software for end-users, it will be easier if the source is acquired from a tar archive release
 
 ### Compiling and linking (building)
 From the base directory
