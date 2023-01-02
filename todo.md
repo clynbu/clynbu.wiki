@@ -19,6 +19,7 @@ For the second step, Synfig has a general cmake script, another for msys2 cmake,
 At this stage you already pass all|etl|core|studio, and full|clean|configure|make .
 Autoconf and automake, and the generated makefile.in and configure should be shipped with the source.
 The developer runs configure which generates a makefile, and make.
+
 -----------------
 
 Add tmpfs support for building? 
