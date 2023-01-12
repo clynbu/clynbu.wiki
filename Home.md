@@ -5,6 +5,7 @@
 * [[Finances|finances]]
 * [[Similar software]]
 * [[Concrete differences from Synfig|synfig_differences]]
+* [Synfig personal dev fork wiki](https://github.com/coz-eduardo-hernandez/synfig/wiki)
 
 ## Software
 * [[Source repository file organization|repo_organization]]
