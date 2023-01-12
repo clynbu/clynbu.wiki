@@ -22,8 +22,4 @@ The developer runs configure which generates a makefile, and make.
 
 -----------------
 
-So for now the actual TODO is to figure out how to split synfig in repos, integrate a monorepo, and document how to do it and how to keep it up to date
-
------------------
-
 Add tmpfs support for building? 
