@@ -5,7 +5,7 @@
 ## From source
 
 ### Quick building
-If you have the sources, dependencies are installed, and you know what these commands do, enter the directory 'autobuild' and run
+If you have the sources, dependencies are installed, and you know what the following commands do, enter the directory 'autobuild' and run
 
 ```./configure & make -j $((`nproc`+1)) -rR & make install```
 
