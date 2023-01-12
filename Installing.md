@@ -7,7 +7,7 @@
 ### Quick building
 If you have the sources, dependencies are installed, and you know what the following commands do, enter the directory 'autobuild' and run
 
-```./configure & make -j $((`nproc`+1)) -rR & make install```
+```./configure --srcdir=../src & make -rR & make install```
 
 ### Linux prerequisites
 
@@ -36,10 +36,10 @@ If you want to build the software for end-users, it will be easier if the source
 ### Compiling and linking (building)
 From the base directory
 1. Enter the directory 'autobuild'
-2. Run `configure CXX="ccache g++"`
+2. Run `configure --srcdir=../src CXX="ccache g++"`
 3. Run ```make -j $((`nproc`+1)) -rR```
 
-'CXX="ccache g++"' is needed if ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
+'--srcdir=../src' tells configure where to find the sources, otherwise it will with it's own directory and fail. 'CXX="ccache g++"' is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
 The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories, and can be modified or skipped in that case. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
