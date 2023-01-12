@@ -5,13 +5,13 @@
 ## From source
 
 ### Quick building
-If want to run commands blindly at your own risk, you may run './configure & make & make install'
+If want to run commands blindly at your own risk, you may run `./configure & make & make install`
 
 ### Linux prerequisites
 
 ### Windows prerequisites
 1. Install [MSYS2](https://www.msys2.org/)
-2. Open a MSYS2 MSYS shell and execute repeatedly 'pacman -Syuu' until no new updates are found
+2. Open a MSYS2 MSYS shell and execute repeatedly `pacman -Syuu` until no new updates are found
 3. Open a MSYS2 MinGW shell (64-bit version preferred)
 4. Follow the Compiling and linking instructions inside the MSYS2 MingGW shell
 5. Regularly maintain your MSYS2 installation
@@ -33,8 +33,8 @@ If you want to build the software for end-users, it will be easier if the source
 ### Compiling and linking (building)
 From the base directory
 1. Enter the directory 'autobuild'
-2. Run 'configure CXX="ccache g++"'
-3. Run 'make -j $((`nproc`+1)) -rR'
+2. Run `configure CXX="ccache g++"`
+3. Run `make -j $((`nproc`+1)) -rR`
 
 'CXX="ccache g++"' is needed if ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
@@ -66,9 +66,9 @@ The files are in the directory 'autobuild' of the repository, and are not includ
 This is the process to setup the build system in the absence of generated files:
 
 1. Enter the directory 'autobuild'
-2. Run 'aclocal'. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file
-3. Run 'autoconf'. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
-4. Run 'automake --add-missing'. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing'
+2. Run `aclocal`. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file
+3. Run `autoconf`. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
+4. Run `automake --add-missing`. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing'
 
 With generated files present, to update the build system run 'autoreconf'. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project
 
