@@ -5,7 +5,9 @@
 ## From source
 
 ### Quick building
-If want to run commands blindly at your own risk, you may run ```./configure & make -j $((`nproc`+1)) -rR & make install```
+If want to run commands blindly at your own risk, you may run
+
+```./configure & make -j $((`nproc`+1)) -rR & make install```
 
 ### Linux prerequisites
 
@@ -53,7 +55,7 @@ After building, you should be able to run the software, and this should suffice 
 By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
 
 ### Incremental builds
-If you have built the software then modified the source without modifying files in the 'autobuild' directory, you can just run `make -j $((`nproc`+1)) -rR & make install`
+If you have built the software then modified the source without modifying files in the 'autobuild' directory, you can just run ```make -j $((`nproc`+1)) -rR & make install```
 
 ## Editing the build system
 
