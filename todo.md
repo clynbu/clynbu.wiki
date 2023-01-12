@@ -22,4 +22,8 @@ The developer runs configure which generates a makefile, and make.
 
 -----------------
 
-Add tmpfs support for building? 
+I've been trying to improve the build system first. Switch the make process to top level building (merging ETL, synfig-core and synfig-studio) and having the autotools work on windows
+
+-----------------
+
+Add tmpfs support for building? someday?
