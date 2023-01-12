@@ -5,7 +5,7 @@
 ## From source
 
 ### Quick building
-If want to run commands blindly at your own risk, you may run `./configure & make & make install`
+If want to run commands blindly at your own risk, you may run ```./configure & make -j $((`nproc`+1)) -rR & make install```
 
 ### Linux prerequisites
 
@@ -38,7 +38,7 @@ From the base directory
 
 'CXX="ccache g++"' is needed if ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
-The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
+The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories, and can be modified or skipped in that case. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
 If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README file in the same directory. Make also has multiple possible targets, with the default being 'all'. If you want your system to be responsive while compiling, you may want to use 'nproc'-1 instead, to keep one free CPU core
 
@@ -53,7 +53,7 @@ After building, you should be able to run the software, and this should suffice 
 By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
 
 ### Incremental builds
-If you have built the software then modified the source without modifying files in the 'autobuild' directory, you can just run `make & make install`
+If you have built the software then modified the source without modifying files in the 'autobuild' directory, you can just run `make -j $((`nproc`+1)) -rR & make install`
 
 ## Editing the build system
 
