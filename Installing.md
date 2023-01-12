@@ -34,7 +34,7 @@ If you want to build the software for end-users, it will be easier if the source
 From the base directory
 1. Enter the directory 'autobuild'
 2. Run `configure CXX="ccache g++"`
-3. Run `make -j $((`nproc`+1)) -rR`
+3. Run ```make -j $((`nproc`+1)) -rR```
 
 'CXX="ccache g++"' is needed if ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
