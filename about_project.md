@@ -1,3 +1,4 @@
+# Goals
 ## Specific new goals
 ### Software
 * Breaking compatibility is not a barrier to improvements
@@ -10,5 +11,9 @@
 * User manual
 * Developer documentation
 
+# Social structure
+## Maintainer
+
+# Questions and answers
 ## Why 'clynbu'?
 Don't read too much into it. coz even thinks it's ugly and bound to change in the future
