@@ -48,12 +48,12 @@ After building, you should be able to run the software, and this should suffice 
 
 ### Placing the software in your system
 
-* Run 'make install'
+* Run `make install`
 
 By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
 
 ### Incremental builds
-If you have built the software then modified the source without modifying files in the 'autobuild' directory, you can just run 'make & make install'
+If you have built the software then modified the source without modifying files in the 'autobuild' directory, you can just run `make & make install`
 
 ## Editing the build system
 
@@ -70,7 +70,7 @@ This is the process to setup the build system in the absence of generated files:
 3. Run `autoconf`. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
 4. Run `automake --add-missing`. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing'
 
-With generated files present, to update the build system run 'autoreconf'. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project
+With generated files present, to update the build system run `autoreconf`. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project
 
 Our 'configure.ac' and 'Makefile.am' files are throughly commented, so with support of the linked references anyone should be able to adjust the build system. If any difficulties arise, please let us know in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
 
