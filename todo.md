@@ -22,7 +22,7 @@ The developer runs configure which generates a makefile, and make.
 
 -----------------
 
-**I've been trying to improve the build system first. Switch the make process to top level building (merging ETL, synfig-core and synfig-studio) and having the autotools work on windows. Most changes are in ~/clynbu-wip/build **
+**I've been trying to improve the build system first. Switch the make process to top level building (merging ETL, synfig-core and synfig-studio) and having the autotools work on windows. Most changes are in ~/clynbu-wip/build**
 
 -----------------
 
