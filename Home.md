@@ -11,6 +11,7 @@
 * [[Installing|installing]]
 * [[Code style|code_style]]
 * [[Syncronizing with Synfig|sync_synfig]]
+* [[User manual]]
 
 ## Contributor documentation
 * [[About this wiki]]
