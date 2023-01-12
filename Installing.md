@@ -19,8 +19,9 @@ If want to run commands blindly at your own risk, you may run
 5. Regularly maintain your MSYS2 installation
 
 ### Install dependencies
-* [Autoconf](https://www.gnu.org/software/autoconf/)
-* [Automake](https://www.gnu.org/software/automake/)
+* Required
+    * [Autoconf](https://www.gnu.org/software/autoconf/)
+    * [Automake](https://www.gnu.org/software/automake/)
 
 * Optional
     * [ccache](https://ccache.dev/) ( recommended if developing ) 
