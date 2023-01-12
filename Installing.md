@@ -21,7 +21,7 @@ If want to run commands blindly at your own risk, you may run `./configure & mak
 * [Automake](https://www.gnu.org/software/automake/)
 
 * Optional
-    * [ccache](https://ccache.dev/) ( recommended for building if developing ) 
+    * [ccache](https://ccache.dev/) ( recommended if developing ) 
 
 ### Obtaining the source
 For development it's best to get the source from the repo through Git by doing
