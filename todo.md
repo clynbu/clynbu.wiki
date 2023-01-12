@@ -1,5 +1,5 @@
 
-Synfig uses scripts to 'prepare the environment'. I don't like how it's recommended to run those scripts without looking at what's going on; additionally it seems excessive for devs to support unlimited different configurations when it would be painless for users to change the building/install process by themselves. Only reason to do this is for automatic deployment... and for those a simple script that just copies the behavior explained in the docs can be provided. Maybe Docker? Docker uses a Dockerfile to build a Docker Image, which is placed in a Docker container.
+Synfig uses scripts to 'prepare the environment'. I don't like how it's recommended to run those scripts without looking at what's going on; additionally it seems excessive for devs to support unlimited different configurations when it would be painless for users to adjust the building/install process. The only reason to do this is automatic deployment... and for those a simple script that just copies the behavior explained in the docs can be provided. Maybe Docker? Docker uses a Dockerfile to build a Docker Image, which is placed in a Docker container.
 
 In the docs
 * 1-setup-linux-native.sh
@@ -19,6 +19,10 @@ For the second step, Synfig has a general cmake script, another for msys2 cmake,
 At this stage you already pass all|etl|core|studio, and full|clean|configure|make .
 Autoconf and automake, and the generated makefile.in and configure should be shipped with the source.
 The developer runs configure which generates a makefile, and make.
+
+-----------------
+
+So for now the actual TODO is to figure out how to split synfig in repos, integrate a monorepo, and document how to do it and how to keep it up to date
 
 -----------------
 
