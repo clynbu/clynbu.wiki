@@ -5,7 +5,7 @@
 ## From source
 
 ### Quick building
-If have the source, and want to run commands at your own risk (because you know what these do or you're running them blindly), enter the directory 'autobuild' and run
+If have the source, and don't mind running commands at your own risk (hopefully because you know what these do), enter the directory 'autobuild' and run
 
 ```./configure & make -j $((`nproc`+1)) -rR & make install```
 
