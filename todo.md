@@ -1,4 +1,4 @@
-
+# Current
 Synfig uses scripts to 'prepare the environment'. I don't like how it's recommended to run those scripts without looking at what's going on; additionally it seems excessive for devs to support unlimited different configurations when it would be painless for users to adjust the building/install process. The only reason to do this is automatic deployment... and for those a simple script that just copies the behavior explained in the docs can be provided. Maybe Docker? Docker uses a Dockerfile to build a Docker Image, which is placed in a Docker container.
 
 In the docs
@@ -24,6 +24,6 @@ The developer runs configure which generates a makefile, and make.
 
 **I've been trying to improve the build system first. Switch the make process to top level building (merging ETL, synfig-core and synfig-studio) and having the autotools work on windows. Most changes are in ~/clynbu-wip/build. A new directory called src with copies of ELT, synfig-core and synfig-studio has also been added in the mean time**
 
------------------
-
-Add tmpfs support for building? someday?
+# Someday
+* Add tmpfs support for building?
+* Merge the synfig and synfig-studio into a single executable / package
