@@ -31,5 +31,6 @@ The developer runs configure which generates a makefile, and make.
 * Fix bug that corrupts data with long previews
 
 # Someday / nice to have
+* Display selection dimensions
 * Add tmpfs support for building?
 * Merge the synfig and synfig-studio into a single executable / package
