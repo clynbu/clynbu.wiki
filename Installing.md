@@ -5,9 +5,9 @@
 ## From source
 
 ### Quick building
-If you have the sources, dependencies are installed, and you know what the following commands do, enter the directory 'autobuild' and run
+If you have the sources, dependencies are installed, and you know what the following commands do, enter the directory 'src' and run
 
-```./configure --srcdir=../src & make -rR & make install```
+```./configure & make -rR & make install```
 
 ### Linux prerequisites
 
@@ -35,11 +35,11 @@ If you want to build the software for end-users, it will be easier if the source
 
 ### Compiling and linking (building)
 From the base directory
-1. Enter the directory 'autobuild'
-2. Run `configure --srcdir=../src CXX="ccache g++"`
+1. Enter the directory 'src'
+2. Run `configure CXX="ccache g++"`
 3. Run ```make -j $((`nproc`+1)) -rR```
 
-'--srcdir=../src' tells configure where to find the sources, otherwise it will with it's own directory and fail. 'CXX="ccache g++"' is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
+'CXX="ccache g++"' for the configure script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
 The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories, and can be modified or skipped in that case. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
@@ -56,7 +56,7 @@ After building, you should be able to run the software, and this should suffice 
 By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
 
 ### Incremental builds
-If you have built the software then modified the source without modifying files in the 'autobuild' directory, you can just run ```make -j $((`nproc`+1)) -rR & make install```
+If you have built the software and then modified the source without modifying files in the 'autobuild' directory, you can just run ```make -j $((`nproc`+1)) -rR & make install``` in the 'src' directory
 
 ## Editing the build system
 
@@ -64,13 +64,13 @@ This is only expected if software distribution needs to be modified. However to 
 
 The build system is requires the GNU Autotools: Autoconf, Automake, and Libtool
 
-The files are in the directory 'autobuild' of the repository, and are not included in source releases. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are in the source release, but also in the repository for convenience. Other generated files ('aclocal.m4', 'config.guess', 'config.sub', 'install-sh', and 'missing') need to be built
+Most files for the build system are in the directory 'autobuild' of the repository, and are not included in source releases. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are needed to create the Makefile in the 'src' directory, and are included in the source release, but are also in the repository for convenience. Other generated files ('aclocal.m4', 'config.guess', 'config.sub', 'install-sh', and 'missing') need to be built, and are placed in the 'autobuild' repository
 
 This is the process to setup the build system in the absence of generated files:
 
 1. Enter the directory 'autobuild'
 2. Run `aclocal`. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file
-3. Run `autoconf`. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
+3. Run `autoconf -o ../src/configure`. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
 4. Run `automake --add-missing`. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing'
 
 With generated files present, to update the build system run `autoreconf`. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project
