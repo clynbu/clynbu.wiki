@@ -12,7 +12,6 @@ Subdirectories in the top level directory at the time of the fork:
 * ETL/ (Synfig's Extended Template Library source files) +
 * autobuild/ (autotools build files) < old
 * bugs/ (old bug management files) < old
-* build/ (new build / dist / packaging directory) A
 * cmake/ (CMake-related files ) < old
 * old/ (new directory for files to review) A
 * packaging/ (Nullsoft Scriptable Install System for Windows files) < old
@@ -22,7 +21,6 @@ Subdirectories in the top level directory at the time of the fork:
 * synfig-docs/ (Old Synfig's documentation) < old
 * synfig-osx/ (Synfig's macOS launcher files) < old
 * synfig-studio/ (Synfig GUI source) +
-* devtools/ (new directory for miscellaneous Synfig development tools) A
 * vcpkg-ports/ (vcpkg package manager for Visual Studio files) < old
 
 Files in the top level directory at the time of the fork:
@@ -56,8 +54,13 @@ Files in the top level directory at the time of the fork:
 * version-bump.sh (Helper script to update version numbers in the sources) < old
 * version-release.sh (Helper script to create a release from a testing branch) < old
 
+Directories to be created after moving files to 'old/':
+
+* build/ (new build / dist / packaging directory)
+* devtools/ (new directory for miscellaneous Synfig development tools)
+
 ## Process
-The idea is to do the changes above, then go through the 'old/' and review each file for usefulness. Outcomes can be things such as deletion, moving to another directory such as 'devtools/' or merging with other files, but there are no rules.
+The idea is to do the changes above, then go through the 'old/' and review each file for usefulness. Outcomes can be things such as deletion, moving to another directory such as 'build/' or 'devtools/' or merging with other files, but there are no rules.
 
 At the end, 'old/' is deleted and the top-level directory should be documented, however documenting nested directories is overkill and too much work.
 
