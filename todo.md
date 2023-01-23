@@ -25,6 +25,7 @@ The developer runs configure which generates a makefile, and make.
 **I've been trying to improve the build system first. Switch the make process to top level building (merging ETL, synfig-core and synfig-studio) and having the autotools work on windows. Most changes are in ~/clynbu-wip/build. A new directory called src with copies of ELT, synfig-core and synfig-studio has also been added in the mean time**
 
 # Needed / will do
+* Top level reorganization as per https://github.com/coz-eduardo-hernandez/synfig/wiki/synfig_files
 * SVG import support
 * Custom units ( for rulers, etc. )
 * Faster reordering of keyframes
