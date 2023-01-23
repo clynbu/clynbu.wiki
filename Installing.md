@@ -64,7 +64,7 @@ This is only expected if software distribution needs to be modified. However to 
 
 The build system is requires the GNU Autotools: Autoconf, Automake, and Libtool
 
-Most files for the build system are in the directory 'autobuild' of the repository, and are not included in source releases. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are needed to create the Makefile in the 'src' directory, and are included in the source release, but are also in the repository for convenience. Other generated files ('aclocal.m4', 'config.guess', 'config.sub', 'install-sh', and 'missing') need to be built, and are placed in the 'autobuild' repository
+Most files for the build system are in the directory 'autobuild' of the repository, and are not included in source releases. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are needed to create the Makefile in the 'src' directory, and are included in the source release, but are also in the repository for convenience. Other generated files need to be built, and are placed in the 'autobuild' repository
 
 This is the process to setup the build system in the absence of generated files:
 
