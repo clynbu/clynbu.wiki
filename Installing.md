@@ -39,7 +39,7 @@ From the base directory
 2. Run `configure CXX="ccache g++"`
 3. Run ```make -j $((`nproc`+1)) -rR```
 
-'CXX="ccache g++"' for the configure script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
+'CXX="ccache g++"' for the 'configure' script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
 The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories, and can be modified or skipped in that case. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
