@@ -3,5 +3,10 @@ This page is to document how to keep this fork up to date
 ## Updating the main repo
 * The idea is to do this about once per week
 * Ideally I should create a script that keeps human intervention to running it and fixing conflicts
-* https://stackoverflow.com/questions/57795704/applying-patches-across-repositories-with-different-commit-histories
-* https://stuff-things.net/2015/03/25/patching-between-git-repos/
+
+### Patching
+Instead of fetching and merging, patches should be used for maximum flexibility.
+
+* Record the SHA-1 of the last commit applied, together with it's date and time
+* `git format-patch <SHA-1 of last commit commit> --full-index` creates a patch for each non-merge commit. '--full-index' uses entire blob object names instead of parts, which can prevent some conflicts
+* `git am -3 --signoff < <patch file>` will apply the patch. The '-3' argument performs a three way merge, which can prevent some conflicts. The '--signoff' argument also recording the name of the person who applied the patch in the commit
