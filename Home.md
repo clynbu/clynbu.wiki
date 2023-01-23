@@ -8,10 +8,9 @@
 * [Synfig personal dev fork wiki](https://github.com/coz-eduardo-hernandez/synfig/wiki)
 
 ## Software
-* [[Source repository file organization|repo_organization]]
+* [[Source repository file organization|files_organization]]
 * [[Installing|installing]]
 * [[Code style|code_style]]
-* [[Syncronizing with Synfig|sync_synfig]]
 * [[User manual]]
 
 ## Contributor documentation
@@ -21,3 +20,8 @@
 * [[How to give ideas or report bugs]]
 * [[How to help users]]
 * [[How to promote the project]]
+
+
+## Fork
+* [[Syncronizing with Synfig|sync_synfig]]
+* [[Repository top-level reorganization|repo_reorganization]]
