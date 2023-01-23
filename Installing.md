@@ -35,8 +35,9 @@ If you want to build the software for end-users, it will be easier if the source
 
 ### Compiling and linking (building)
 From the base directory
-1. Run `configure CXX="ccache g++"`
-2. Run ```make -j $((`nproc`+1)) -rR```
+1. Enter the directory 'build'
+2. Run `../configure CXX="ccache g++"`
+3. Run ```make -j $((`nproc`+1)) -rR```
 
 'CXX="ccache g++"' for the 'configure' script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
@@ -55,7 +56,7 @@ After building, you should be able to run the software, and this should suffice 
 By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
 
 ### Incremental builds
-If you have previously built the software and then modified the source without modifying files in the 'build' directory, you can just run ```make -j $((`nproc`+1)) -rR & make install```
+If you have previously built the software and then modified the source without the files of the build system, you can just run ```make -j $((`nproc`+1)) -rR & make install```
 
 ## Editing the build system
 
@@ -63,18 +64,16 @@ This is only expected if software distribution needs to be modified. However to 
 
 The build system is requires the GNU Autotools: Autoconf, Automake, and Libtool
 
-Most files for the build system are in the directory 'build' of the repository, and are not included in source releases. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are needed to create the Makefile in the base directory, and are included in the source release, but are also in the repository for convenience. Other generated files need to be built, and are placed in the 'build' repository, except for the 'configure~' file which is a backup of the 'configure' script
+The required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are needed to create the Makefile in the base directory, and are included in the source release, but are also in the repository for convenience. Other generated files need to be built, and are placed in the 'build' repository, except for the 'configure~' file which is a backup of the 'configure' script
 
 This is the process to setup the build system in the absence of generated files:
 
-1. Enter the directory 'build'
-2. Run `aclocal`. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file
-3. Run `autoconf`. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
-4. Copy the generated 'configure' file to the top-level directory
-5. Run `automake --add-missing`. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing'
-6. Copy the generated `Makefile.in` file to the top-level directory
+From the base directory
+1. Run `aclocal`. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file
+2. Run `autoconf`. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
+3. Run `automake --add-missing`. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing'
 
-With generated files present, to update the build system run `autoreconf`. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project. You'll need to copy the generated 'configure' and 'Makefile.in' files to the top-level directory afterwards
+With generated files present, to update the build system run `autoreconf`. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project
 
 Our 'configure.ac' and 'Makefile.am' files are throughly commented, so with support of the linked references anyone should be able to adjust the build system. If any difficulties arise, please let us know in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
 
