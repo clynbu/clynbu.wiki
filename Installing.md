@@ -56,7 +56,7 @@ After building, you should be able to run the software, and this should suffice 
 By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
 
 ### Incremental builds
-If you have built the software and then modified the source without modifying files in the 'autobuild' directory, you can just run ```make -j $((`nproc`+1)) -rR & make install``` in the 'src' directory
+If you have built the software and then modified the source without modifying files in the 'build' directory, you can just run ```make -j $((`nproc`+1)) -rR & make install``` in the 'src' directory
 
 ## Editing the build system
 
@@ -64,11 +64,11 @@ This is only expected if software distribution needs to be modified. However to 
 
 The build system is requires the GNU Autotools: Autoconf, Automake, and Libtool
 
-Most files for the build system are in the directory 'autobuild' of the repository, and are not included in source releases. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are needed to create the Makefile in the 'src' directory, and are included in the source release, but are also in the repository for convenience. Other generated files need to be built, and are placed in the 'autobuild' repository, except for the 'configure~' file which is a backup of the 'configure' script
+Most files for the build system are in the directory 'build' of the repository, and are not included in source releases. In that directory, the required files are 'configure.ac' and 'Makefile.am', together with the 'm4' directory. Generated files 'Makefile.in', and 'configure' are needed to create the Makefile in the 'src' directory, and are included in the source release, but are also in the repository for convenience. Other generated files need to be built, and are placed in the 'build' repository, except for the 'configure~' file which is a backup of the 'configure' script
 
 This is the process to setup the build system in the absence of generated files:
 
-1. Enter the directory 'autobuild'
+1. Enter the directory 'build'
 2. Run `aclocal`. Aclocal is a program that's part of the automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file
 3. Run `autoconf`. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
 4. Copy the generated 'configure' file to '../src'
