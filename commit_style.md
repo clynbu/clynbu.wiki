@@ -1,4 +1,4 @@
-Pull request titles have to follow the format '<type>: <description>'.
+Pull request titles have to follow the format '\<type>: \<description>'.
 
 Commit messages have to follow [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) format:
 
