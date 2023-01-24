@@ -39,11 +39,11 @@ From the base directory
 2. Run `../configure CXX="ccache g++"`
 3. Run ``make -j $((`nproc`+1)) -rR``
 
-'CXX="ccache g++"' for the 'configure' script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
+Configure will create the 'Makefile', which has the build instructions for make. 'CXX="ccache g++"' for the 'configure' script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
 The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories, and can be modified or skipped in that case. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
-If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README file in the same directory. Make also has multiple possible targets, with the default being 'all'. If you want your system to be responsive while compiling, you may want to use 'nproc'-1 instead, to keep one free CPU core
+If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README.md file in the same directory. Make also has multiple possible targets, with the default being 'all'. If you want your system to be responsive while compiling, you may want to use 'nproc'-1 instead, to keep one free CPU core
 
 By default if you acquired the source from the repository you'll create a build optimized for debugging by default. If you acquired the source from a release tar archive the default will be a build optimized for performance
 
