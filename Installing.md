@@ -55,7 +55,7 @@ After building, you should be able to run the software, and this should suffice 
 
 'make' is called with the target 'install' to copy the relevant files into the system. This will also invoke the 'all' target to make sure everything is built, but it's good practice to do this as a separate step because installing often requires elevated user privileges. By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
 
-You could also install the software for a single user; the specific details depend on your operating system and which version you are running. The install directory can be selected by giving 'DESTDIR=<directory>' as an argument for 'make install'. An example would be `make install DESTDIR=~/.local`
+You could also install the software for a single user; the steps to take depend on your operating system and which version you are running, and not specified here. The install directory can be selected by giving 'DESTDIR=<directory>' as an argument for 'make install'. An example would be `make install DESTDIR=~/.local`
 
 ### Incremental builds
 If you have previously built the software and then modified the source without the files of the build system, you can just run ``make -j $((`nproc`+1)) -rR & make install``
