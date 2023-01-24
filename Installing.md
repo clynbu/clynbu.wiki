@@ -39,9 +39,9 @@ From the base directory
 2. Run `../configure CXX="ccache g++"`
 3. Run ``make -j $((`nproc`+1)) -rR``
 
-Configure will create the 'Makefile', which has the build instructions for make. 'CXX="ccache g++"' for the 'configure' script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
+'configure' will check your system, and based on the findings, create the 'Makefile', which has the build instructions for make. 'CXX="ccache g++"' for the 'configure' script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
-The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories, and can be modified or skipped in that case. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
+'make' will invoke the commands to build the program. When called without a target argument like in this case, it will use the first target in the Makefile, which is usually 'all', meaning to build everything. The make argument '-j' runs parallel instances with 'nproc' returning the number of CPU cores then adding one. This speeds compilation and adding one extra job helps because of delays unrelated to CPU cores, but may cause problems due to file locking in some setups, for example, if building inside network directories, and can be modified or skipped in that case. '-r' disables implicit rules and '-R' disables implicit variables, which also speed up building
 
 If you want a non-standard setup, the 'configure' script has generic options that can be seen by running 'configure --help'. In addition, options related to specific software are documented in the README.md file in the same directory. Make also has multiple possible targets, with the default being 'all'. If you want your system to be responsive while compiling, you may want to use 'nproc'-1 instead, to keep one free CPU core
 
@@ -53,7 +53,9 @@ After building, you should be able to run the software, and this should suffice 
 
 * Run `make install`
 
-By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
+'make' is called with the target 'install' to copy the relevant files into the system. This will also invoke the 'all' target to make sure everything is built, but it's good practice to do this as a separate step because installing often requires elevated user privileges. By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
+
+You could also install the software for a single user; the specific details depend on your operating system and which version you are running. The install directory can be selected by giving 'DESTDIR=<directory>' as an argument for 'make install'. An example would be `make install DESTDIR=~/.local`
 
 ### Incremental builds
 If you have previously built the software and then modified the source without the files of the build system, you can just run ``make -j $((`nproc`+1)) -rR & make install``
