@@ -5,7 +5,7 @@ This page is to document how to keep this fork up to date
 * Ideally I should create a script that keeps human intervention to running it and fixing conflicts
 
 ### Patching
-Instead of fetching and merging, patches should be used for maximum flexibility
+Due to the number of changes, fetching and merging is likely to fail, so patches need to be used
 
 * Record the SHA-1 of the last commit applied, together with it's date and time
 * `git format-patch <SHA-1 of last commit commit> --full-index` creates a patch for each non-merge commit. '--full-index' uses entire blob object names instead of parts, which can prevent some conflicts
