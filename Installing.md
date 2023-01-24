@@ -7,7 +7,7 @@
 ### Quick building
 If you have the sources, dependencies are installed, and you know what the following commands do, run
 
-```./configure & make -rR & make install```
+``./configure & make -rR & make install``
 
 ### Linux prerequisites
 
@@ -37,7 +37,7 @@ If you want to build the software for end-users, it will be easier if the source
 From the base directory
 1. Enter the directory 'build'
 2. Run `../configure CXX="ccache g++"`
-3. Run ```make -j $((`nproc`+1)) -rR```
+3. Run ``make -j $((`nproc`+1)) -rR``
 
 'CXX="ccache g++"' for the 'configure' script is needed if Ccache is desired to speed up repeated building and the compiler is GCC. Ccache also supports CLang with 'CXX="ccache clang++"'
 
@@ -56,7 +56,7 @@ After building, you should be able to run the software, and this should suffice 
 By default, a full install is performed. Alternatively a stripped install can be performed, which will not include debugging symbols, making feedback less useful, in exchange for smaller executables in case you have significant space constraints
 
 ### Incremental builds
-If you have previously built the software and then modified the source without the files of the build system, you can just run ```make -j $((`nproc`+1)) -rR & make install```
+If you have previously built the software and then modified the source without the files of the build system, you can just run ``make -j $((`nproc`+1)) -rR & make install``
 
 ## Editing the build system
 
