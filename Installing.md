@@ -80,6 +80,12 @@ With generated files present, to update the build system run `autoreconf`. Autor
 
 Our 'configure.ac' and 'Makefile.am' files are throughly commented, so with support of the linked references anyone should be able to adjust the build system. If any difficulties arise, please let us know in the [Building Support Forum](https://github.com/clynbu/clynbu/discussions/categories/building-support)
 
+## Removing the software
+
+* Run `make uninstall` from the same directory you invoked the 'install' target
+
+The target 'uninstall' will remove all installed files. If you used 'DESTDIR' you will have to provide it here too. The empty directories remain, because the generated target does not assume which directories are safe to delete, but you may delete them if desired
+
 ### References
 
 * [MSYS2 Homepage](https://www.msys2.org/)
