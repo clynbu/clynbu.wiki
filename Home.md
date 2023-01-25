@@ -9,7 +9,7 @@
 
 ## Software
 * [[Source repository file organization|files_organization]]
-* [[Installing|installing]]
+* [[Installation|installation]]
 * [[Commit message style|commit_style]]
 * [[Code style|code_style]]
 * [[User manual]]
