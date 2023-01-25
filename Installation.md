@@ -101,7 +101,14 @@ Our 'configure.ac' and 'Makefile.am' files are throughly commented, so with supp
 
 The target 'uninstall' will remove all installed files. If you used 'DESTDIR' you will have to provide it here too. The empty directories remain, because the generated target does not assume which directories are safe to delete, but you may delete them if desired
 
-### References
+## Rationale
+
+TODO
+
+* Autotools vs other build systems
+* build system organization
+
+## References
 
 * [MSYS2 Homepage](https://www.msys2.org/)
 * [Autoconf Homepage](https://www.gnu.org/software/autoconf/)
