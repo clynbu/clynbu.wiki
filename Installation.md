@@ -26,9 +26,11 @@ If you have the sources, dependencies are installed, and you know what the follo
     * [Libavcodec (part of FFmpeg)](https://ffmpeg.org/)  to export
     * [Apple's vImage](https://developer.apple.com/documentation/accelerate/vimage)  to export
     * [Quasar DV Codec (libdv)](https://libdv.sourceforge.net/) to export
+    * [libjpeg](https://ijg.org/) to export
     * [FreeType](https://freetype.org/) to render fonts
     * [Fontconfig](https://www.freedesktop.org/wiki/Software/fontconfig/) to render fonts
     * [HarfBuzz](https://harfbuzz.github.io/) to render non-latin characters
+    * [OpenEXR](https://github.com/AcademySoftwareFoundation/openexr)
 * Required for development
     * [Autoconf](https://www.gnu.org/software/autoconf/)
     * [Automake](https://www.gnu.org/software/automake/)
