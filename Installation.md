@@ -31,6 +31,7 @@ If you have the sources, dependencies are installed, and you know what the follo
     * [Fontconfig](https://www.freedesktop.org/wiki/Software/fontconfig/) to render fonts
     * [HarfBuzz](https://harfbuzz.github.io/) to render non-latin characters
     * [OpenEXR](https://github.com/AcademySoftwareFoundation/openexr)
+    * [Intltool](https://freedesktop.org/wiki/Software/intltool/) for internationalization (is this necessary? gnome migrated from it https://wiki.gnome.org/MigratingFromIntltoolToGettext )
 * Required for development
     * [Autoconf](https://www.gnu.org/software/autoconf/)
     * [Automake](https://www.gnu.org/software/automake/)
