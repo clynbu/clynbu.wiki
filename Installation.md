@@ -19,12 +19,17 @@ If you have the sources, dependencies are installed, and you know what the follo
 5. Regularly maintain your MSYS2 installation
 
 ### Install dependencies
-* Required
+* Optional
+    * [ImageMagick](https://imagemagick.org/)
+    * [Magick++](https://imagemagick.org/Magick++/)
+
+* Required for development
     * [Autoconf](https://www.gnu.org/software/autoconf/)
     * [Automake](https://www.gnu.org/software/automake/)
+    * [pkgconf](https://pkgconf.org/)
 
-* Optional
-    * [ccache](https://ccache.dev/) ( recommended if developing ) 
+* Optional for development
+    * [ccache](https://ccache.dev/)
 
 ### Obtaining the source
 For development it's best to get the source from the repo through Git by doing
