@@ -22,12 +22,11 @@ If you have the sources, dependencies are installed, and you know what the follo
 * Optional
     * [ImageMagick](https://imagemagick.org/)
     * [Magick++](https://imagemagick.org/Magick++/)
-
+    * [FFmpeg](https://ffmpeg.org/)
 * Required for development
     * [Autoconf](https://www.gnu.org/software/autoconf/)
     * [Automake](https://www.gnu.org/software/automake/)
     * [pkgconf](https://pkgconf.org/)
-
 * Optional for development
     * [ccache](https://ccache.dev/)
 
