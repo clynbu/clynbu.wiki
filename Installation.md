@@ -23,6 +23,7 @@ If you have the sources, dependencies are installed, and you know what the follo
     * [ImageMagick](https://imagemagick.org/)
     * [Magick++](https://imagemagick.org/Magick++/)
     * [FFmpeg](https://ffmpeg.org/)
+    * [Apple's vImage](https://developer.apple.com/documentation/accelerate/vimage)
 * Required for development
     * [Autoconf](https://www.gnu.org/software/autoconf/)
     * [Automake](https://www.gnu.org/software/automake/)
