@@ -20,12 +20,15 @@ If you have the sources, dependencies are installed, and you know what the follo
 
 ### Install dependencies
 * Optional
-    * [ImageMagick](https://imagemagick.org/)
-    * [Magick++](https://imagemagick.org/Magick++/)
-    * [FFmpeg](https://ffmpeg.org/)
-    * [Libavcodec (part of FFmpeg)](https://ffmpeg.org/)
-    * [Apple's vImage](https://developer.apple.com/documentation/accelerate/vimage)
-    * [Quasar DV Codec (libdv)](https://libdv.sourceforge.net/)
+    * [ImageMagick](https://imagemagick.org/) to export
+    * [Magick++](https://imagemagick.org/Magick++/)  to export
+    * [FFmpeg](https://ffmpeg.org/)  to export
+    * [Libavcodec (part of FFmpeg)](https://ffmpeg.org/)  to export
+    * [Apple's vImage](https://developer.apple.com/documentation/accelerate/vimage)  to export
+    * [Quasar DV Codec (libdv)](https://libdv.sourceforge.net/) to export
+    * [FreeType](https://freetype.org/) to render fonts
+    * [Fontconfig](https://www.freedesktop.org/wiki/Software/fontconfig/) to render fonts
+    * [HarfBuzz](https://harfbuzz.github.io/) to render non-latin characters
 * Required for development
     * [Autoconf](https://www.gnu.org/software/autoconf/)
     * [Automake](https://www.gnu.org/software/automake/)
