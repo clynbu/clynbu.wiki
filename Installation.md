@@ -108,7 +108,7 @@ TODO
 * Autotools + make vs other build systems
     * Autotools test features, not versions
     * This means probing for system features will take more with the autotools, because while build systems usually check the presence and version of a feature, the autotools will run in addition a test trying to use the feature
-    * Ninja is indeed faster for incremental builds than make, but at scales that don't matter for this project. See https://david.rothlis.net/ninja-benchmark/
+    * Ninja is indeed faster for incremental builds than make, but at scales that don't matter for this project. See https://david.rothlis.net/ninja-benchmark/. Even the author of Ninja says so: https://neugierig.org/software/blog/2020/05/ninja.html
 
 * build system organization
 
