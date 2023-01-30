@@ -23,6 +23,7 @@ If you have the sources, dependencies are installed, and you know what the follo
     * [ImageMagick](https://imagemagick.org/)
     * [Magick++](https://imagemagick.org/Magick++/)
     * [FFmpeg](https://ffmpeg.org/)
+    * [Libavcodec (part of FFmpeg)](https://ffmpeg.org/)
     * [Apple's vImage](https://developer.apple.com/documentation/accelerate/vimage)
     * [Quasar DV Codec (libdv)](https://libdv.sourceforge.net/)
 * Required for development
