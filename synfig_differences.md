@@ -21,8 +21,6 @@ Some changes break compatibility without warning, so they are not suited for an 
 
 * Installing dependencies falls on the developer. Documentation is provided instead of pre-made shell scripts. Automated modification of systems is dangerous even without malice, as everyone makes mistakes; big projects who use scripts have many reviewers and defined procedures that minimize risk. Maintaining scripts consume resources better spent in other areas
 
-* Building with the autotools is explicitly done separatedly from the source (an out of source build). This keeps the source directory clean
-
 * Building is non-recursive per software (ETL, core, studio). This speeds up building and prevents errors
 
 * configure.ac files
