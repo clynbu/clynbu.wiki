@@ -17,7 +17,7 @@ If you changed anything, and you merge from a remote branch that also has change
 
 Therefore, instead of a merge, either do `git fetch` + `git rebase`, or `git pull --rebase` which is the same. `git fetch` updates the data your repository has about the remote, but does not change your working copy, so `git rebase` is what actually makes the changes.
 
-You may run `git merge --ff-only` which will do a merge if it will not result in a merge commit.
+You may run `git merge --ff-only` which will do a merge only if it will not result in a merge commit.
 
 This is enforced by GitHub's branch protection rules
 
@@ -27,9 +27,9 @@ This is enforced by GitHub's branch protection rules
 * See [[sync_synfig]]
 
 ### Merge your branches into Clynbu's master branch
-Typically you'd need to do a pull request for this.
+Typically you'd need to do a pull request after pushing to a remote development fork.
 
-If you have push permissions, and a maintainer is fine with the change, you may add the change directly to the master branch. You can do this with
+If you have push permissions to Clynbu's master branch, and a maintainer is fine with the change, you may add the change directly to the master branch. You can do this with
 
 1. `git checkout -b <branch>`
 2. `git rebase master`
@@ -37,7 +37,7 @@ If you have push permissions, and a maintainer is fine with the change, you may 
 4. `git git merge --ff-only <branch>`
 5. `git push <remote> master`
 
-If you don't know what these commands do and why they are suggested, just make a pull request
+No explanation for these commands is given because it is assumed you know what these do, and why they are suggested
 
 ---
  
