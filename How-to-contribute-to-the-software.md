@@ -17,6 +17,8 @@ If you changed anything, and you merge from a remote branch that also has change
 
 Therefore, instead of a merge, either do `git fetch` + `git rebase`, or `git pull --rebase` which is the same. `git fetch` updates the data your repository has about the remote, but does not change your working copy, so `git rebase` is what actually makes the changes.
 
+You may run `git merge --ff-only` which will do a merge if it will not result in a merge commit.
+
 ---
  
 This is in bootstrapping stages, so this page is pretty empty :)
