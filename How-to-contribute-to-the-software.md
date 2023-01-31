@@ -13,7 +13,7 @@ This project is a community work. The programs are [Libre Software](https://www.
 You can get on GitHub and press 'Sync fork'. What this does is `git pull --rebase`.
 
 ## Avoiding merge commits when updating branches
-If you changed anything, and you merge from a remote branch that also has changes, git will put all remote changes into a new commit instead of keeping the remote commits and keeping your changes. This can result in a non-linear commit history. Likewise, if you do a git pull, by default it's the same as `git fetch` + `git merge`.
+If you changed anything, and you merge from a remote branch that also has changes, git will put all remote changes into a new commit instead of keeping the remote commits and keeping your changes. Likewise, if you do a git pull, by default it's the same as `git fetch` + `git merge`.
 
 Therefore, instead of a merge, either do `git fetch` + `git rebase`, or `git pull --rebase` which is the same. `git fetch` updates the data your repository has about the remote, but does not change your working copy, so `git rebase` is what actually makes the changes.
 
