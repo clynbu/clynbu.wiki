@@ -10,7 +10,7 @@ This project is a community work. The programs are [Libre Software](https://www.
 * Make a pull request
 
 ## Updating your remote GitHub branch
-You can get on GitHub and press 'Sync fork'. What this does is `git pull --rebase`.
+You can get on GitHub and press 'Sync fork'
 
 ## Avoiding merge commits when updating branches
 If you changed anything, and you merge from a remote branch that also has changes, git will put all remote changes into a new commit instead of keeping the remote commits and keeping your changes. Likewise, if you do a git pull, by default it's the same as `git fetch` + `git merge`.
