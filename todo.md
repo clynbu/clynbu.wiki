@@ -12,6 +12,7 @@
 * Custom units ( for rulers, etc. )
 * Faster reordering of keyframes
 * Fix bug that corrupts data with long previews
+* Review the readme and add references from top level reorganization and others to it
 
 # May do
 * Display selection dimensions
