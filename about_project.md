@@ -21,7 +21,7 @@
 * Breaking compatibility is not a barrier to improvements
 
 # Social structure
-## Maintainer: reviews and merges code
+* Maintainer: reviews and merges code
 
 # Questions and answers
 ## Why 'clynbu'?
