@@ -15,7 +15,7 @@ You can get on GitHub and press 'Sync fork' with the master branch selected.
 ## Avoiding merge commits when updating branches
 If you changed anything, and you merge from a remote branch that also has changes, git will put all remote changes into a new commit instead of keeping the remote commits and keeping your changes. Likewise, if you do a git pull, by default it's the same as `git fetch` + `git merge`.
 
-Therefore, instead of a merge, either do `git fetch` + `git rebase`, or `git pull --rebase` which is the same. `git fetch` updates the data your repository has about the remote, but does not change your working copy, so `git rebase` is what actually makes the changes.
+Therefore, instead of a merge, either do `git fetch <remote>/master` + `git rebase`, or `git pull --rebase` which is the same. `git fetch` updates the data your repository has about the remote, but does not change your working copy, so `git rebase` is what actually makes the changes.
 
 You may run `git merge --ff-only` which will do a merge only if it will not result in a merge commit.
 
@@ -29,13 +29,22 @@ On Clynbu's history, merge commits should be avoided but if you already have a m
 Let it be. Everyone makes mistakes, and rewriting public history if you are going to keep the code anyway does more harm than good
 
 * The merge commit is on a remote branch that is not Clynbu's master
+This is handled the same way as local branches, except that at the end you'll have to do `git push --force`
 
+* The merge commit is on a local branch
+Assuming you have no changes in your working directory, including untracked files, and the merge commit is the last commit:
 
-    * `git push --force`
+1. `git checkout -b <branch name>` will switch your local repo to the branch where the merge commit is
+2. `git reset --hard <commit before merge>` will set the branch state to before the merge. '--hard' makes sure changes by commits after the selected one are dropped
+3. `git clean --force` will erase untracked files. '--force' is required to erase for untracked files, which would be left for files added even after `git reset --hard`
+3. `git pull --rebase <remote> master`. This is the normal update procedure. It will fetch and rebase against the master branch. The remote is typically called 'origin'
 
+If you have desired commits after the merge commit, you'll have to use interactive rebase instead
 
-
-Do not use `git revert` for this. It will not remove the merge commit, and instead will add another commit to undo the code changes
+### Notes
+* If you have changes in your working directory, you may stash them and pop the stash when you're done
+* Do not use `git revert` for this. It will not remove the merge commit, and instead will add another commit to undo the code changes
+* Merge commits cannot be squashed
 
 # Editing commit messages
 If you made a commit that does not conform to the [[commit_style]] then TODO
