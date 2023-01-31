@@ -12,7 +12,7 @@ This project is a community work. The programs are [Libre Software](https://www.
 ## Updating your remote branch
 You can get on GitHub and press 'Sync fork'. This does `git pull --rebase`.
 
-## Avoiding merge commits on branches when updating branches
+## Avoiding merge commits when updating branches
 If you changed anything, and you merge from a remote branch that also has changes, git will grab all the commits create a new commit for this merge. Likewise, if you do a git pull, by default it's the same as `git fetch` + `git merge`.
 
 Instead of a merge, either do `git fetch` + `git rebase` or `git pull --rebase` 
