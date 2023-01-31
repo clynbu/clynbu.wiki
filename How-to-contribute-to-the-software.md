@@ -21,6 +21,25 @@ You may run `git merge --ff-only` which will do a merge only if it will not resu
 
 This is enforced by GitHub's branch protection rules
 
+## Removing merge commits
+On Clynbu's history, merge commits should be avoided but if you already have a merge commit, assuming you want the code changes without the merge commit, decide how to best proceed depending on the situation:
+
+* The merge commit is on Clynbu's remote master branch
+
+Let it be. Everyone makes mistakes, and rewriting public history if you are going to keep the code anyway does more harm than good
+
+* The merge commit is on a remote branch that is not Clynbu's master
+
+
+    * `git push --force`
+
+
+
+Do not use `git revert` for this. It will not remove the merge commit, and instead will add another commit to undo the code changes
+
+# Editing commit messages
+If you made a commit that does not conform to the [[commit_style]] then TODO
+
 ## Maintenance of the master branch
 
 ### Backport changes from Synfig
@@ -38,6 +57,10 @@ If you have push permissions to Clynbu's master branch, and a maintainer is fine
 5. `git push <remote> master`
 
 No explanation for these commands is given because it is assumed you know what these do, and why they are suggested
+
+### Fix erroneous commits on Clynbu's master branch
+
+Use `git revert` unless there are legal reasons not to maintain history. If the commit has more than one parent, you'll have to add '-m <parent number>' and if that commit to revert to is not the HEAD you'll also have to specify it
 
 ---
  
