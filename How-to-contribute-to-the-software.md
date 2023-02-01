@@ -10,7 +10,9 @@ This project is a community work. The programs are [Libre Software](https://www.
 * Make a pull request
 
 ## Updating your remote GitHub master branch
-You can get on GitHub and press 'Sync fork' with the master branch selected. 
+You can get on GitHub and press 'Sync fork' with the master branch selected
+
+Alternatively, if you have push privileges, you may update your local master branch then push
 
 ## Avoiding merge commits when updating branches
 If you changed anything, and you merge from a remote branch that also has changes, git will put all remote changes into a new commit instead of keeping the remote commits and keeping your changes. Likewise, if you do a git pull, by default it's the same as `git fetch` + `git merge`.
@@ -62,8 +64,9 @@ If you have push permissions to Clynbu's master branch, and a maintainer is fine
 1. `git checkout -b <branch>`
 2. `git rebase master`
 3. `git checkout master`
-4. `git git merge --ff-only <branch>`
-5. `git push <remote> master`
+4. `git pull --rebase`
+5. `git git merge --ff-only <branch>`
+6. `git push <remote> master`
 
 No explanation for these commands is given because it is assumed you know what these do, and why they are suggested
 
