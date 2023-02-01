@@ -59,14 +59,13 @@ If you made a commit that does not conform to the [[commit_style]] then TODO
 ### Merge your branches into Clynbu's master branch
 Typically you'd need to do a pull request after pushing to a remote development fork.
 
-If you have push permissions to Clynbu's master branch, and a maintainer is fine with the change, you may add the change directly to the master branch. You can do this with
+If you have push permissions to Clynbu's master branch, and a maintainer is fine with the change, you may add the change directly to the master branch. First update your local master branch. Next one way of doing it is:
 
 1. `git checkout -b <branch>`
 2. `git rebase master`
 3. `git checkout master`
-4. `git pull --rebase`
-5. `git merge --ff-only <branch>`
-6. `git push <remote> master`
+4. `git merge --ff-only <branch>`
+5. `git push <remote> master`
 
 No explanation for these commands is given because it is assumed you know what these do, and why they are suggested
 
