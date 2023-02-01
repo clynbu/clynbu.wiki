@@ -48,7 +48,7 @@ If you have desired commits after the merge commit, you'll have to use interacti
 * Do not use `git revert` for this. It will not remove the merge commit, and instead will add another commit to undo the code changes
 * Merge commits cannot be squashed
 
-# Editing commit messages
+## Editing commit messages
 If you made a commit that does not conform to the [[commit_style]] then TODO
 
 ## Maintenance of the master branch
@@ -57,7 +57,7 @@ If you made a commit that does not conform to the [[commit_style]] then TODO
 * See [[sync_synfig]]
 
 ### Merge your branches into Clynbu's master branch
-Typically you'd need to do a pull request after pushing to a remote development fork.
+Typically you'd need to do a pull request to merge, after pushing to a remote development fork. After the pull request is merged, you can delete the branch 
 
 If you have push permissions to Clynbu's master branch, and a maintainer is fine with the change, you may add the change directly to the master branch. First update your local master branch. Next, one way of doing it is:
 
@@ -66,6 +66,8 @@ If you have push permissions to Clynbu's master branch, and a maintainer is fine
 3. `git checkout master`
 4. `git merge --ff-only <branch>`
 5. `git push <remote> master`
+6. `git branch --delete <branch>`
+7. `git push <remote> --delete <branch>`
 
 No explanation for these commands is given because it is assumed you know what these do, and why they are suggested
 
