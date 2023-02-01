@@ -65,7 +65,7 @@ If you have push permissions to Clynbu's master branch, and a maintainer is fine
 2. `git rebase master`
 3. `git checkout master`
 4. `git pull --rebase`
-5. `git git merge --ff-only <branch>`
+5. `git merge --ff-only <branch>`
 6. `git push <remote> master`
 
 No explanation for these commands is given because it is assumed you know what these do, and why they are suggested
