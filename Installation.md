@@ -5,7 +5,7 @@
 ## From source
 
 ### Quick building
-If you have the sources, dependencies are installed, and you know what the following commands do, run
+If you have the sources, dependencies are installed, and you know what the following commands do, in the directories 'ETL', 'synfig-core', and 'synfig-studio' run
 
 ``./configure & make -rR & make install``
 
@@ -99,13 +99,24 @@ The required files are 'configure.ac' and 'Makefile.am', together with the 'buil
 This is the process to setup the build system in the absence of generated files:
 
 From the base directory
-1. Run `autopoint`. Autopoint is a program that's part of the gettext project. It will add the needed files to build a project with gettext in the 'po' and 'build/m4' directories, plus the file ABOUT-NLS which is documentation about gettext. 
-2. Run `aclocal`. Aclocal is a program that's part of the Automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file. It will also generate the 'autom4te.cache' directory, a cache to speed up the autotools
-3. Run `libtoolize`. Libtoolize is part of Libtool, which is used to build shared libraries. Libtoolize prepares the sources for this
-4. Run `autoheader`. Autoheader is a program that's part of the Autoconf project, which will generate a file that will be appended to all header files as instructed in 'configure.ac'. By default it generates a 'config.h.in' file. This output is later used by the 'configure' script to generate the template header 
-5. Run `autoconf`. Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
-6. Run `automake --add-missing`. Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing' in the 'build' directory
+1. Create the build files for the Extended Template Library
+    a. Enter the 'ETL' directory
+    b. Run `aclocal`
+    c. Run `autoheader`
+    d. Run `autoconf`
+    e. Run `automake --add-missing`
+2. Create the build files for Clynbu core
+3. Create the build files for Clynbu studio
+ 
+* Autopoint is a program that's part of the gettext project. It will add the needed files to build a project with gettext in the 'po' and 'build/m4' directories, plus the file ABOUT-NLS which is documentation about gettext. 
 
+* Libtoolize is part of Libtool, which is used to build shared libraries. Libtoolize prepares the sources for this
+
+* Autoheader is a program that's part of the Autoconf project, which will generate a file that will be appended to all header files as instructed in 'configure.ac'. By default it generates a 'config.h.in' file. This output is later used by the 'configure' script to generate the template header 
+* Autoconf turns the 'configure.ac' text file into the file 'configure', a shell script that decides how to process source code according to the target system. This is done by passing 'configure.ac' through a macro processor, with support of 'aclocal.m4'. The 'configure' script will be generated with generic options that can be seen by running 'configure --help'
+
+* Aclocal is a program that's part of the Automake project, which will gather all macros (text to be replaced according to a pattern) that are not part of Autoconf in an 'aclocal.m4' file. It will also generate the 'autom4te.cache' directory, a cache to speed up the autotools
+* Automake takes a 'Makefile.am' text file, and produces a 'Makefile.in' file, used by 'configure' to generate a 'Makefile'. Automake depends on other files besides 'Makefile.am'. Some of these files are conditionally required, and while these files belong to other projects, Automake is distributed with them and are added by '--add-missing' in the 'build' directory
 
 With generated files present, to update the build system run `autoreconf`. Autoreconf is a program that runs the above commands as needed, and is part of the Autoconf project
 
