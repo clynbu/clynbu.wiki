@@ -57,7 +57,7 @@ If you made a commit that does not conform to the [[commit_style]] then TODO
 * See [[sync_synfig]]
 
 ### Merge your branches into Clynbu's master branch
-Typically you'd need to do a pull request to merge, after pushing to a remote development fork. After the pull request is merged, you can delete the branch 
+Typically you'd need to do a pull request to merge, after pushing to a remote development fork. After the pull request is merged, you can delete the branch locally and remotely
 
 If you have push permissions to Clynbu's master branch, and a maintainer is fine with the change, you may add the change directly to the master branch. First update your local master branch. Next, one way of doing it is:
 
