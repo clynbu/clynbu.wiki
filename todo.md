@@ -13,6 +13,7 @@
 * Faster reordering of keyframes
 * Fix bug that corrupts data with long previews
 * Review the readme and add references from top level reorganization and others to it
+* Review commit style as per https://medium.com/neudesic-innovation/conventional-commits-a-better-way-78d6785c2e08
 
 # May do
 * Display selection dimensions
