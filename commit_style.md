@@ -12,7 +12,7 @@ There is no limit on the number of commits. If in doubt, opt for splitting chang
 
 Commit messages have to follow [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) format:
 
-`\<type>[optional scope]: \<description>`
+`<type>[optional scope]: <description>`
 
 `[optional body]`
 
