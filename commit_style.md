@@ -14,7 +14,11 @@ Commit messages have to follow [Conventional Commits v1.0.0](https://www.convent
 
 `<type>[optional scope]: <description>`
 
+` `
+
 `[optional body]`
+
+` `
 
 `[optional footer(s)]`
 
