@@ -1,5 +1,9 @@
 This page is to document how to keep this fork up to date
 
+Requirements:
+* Monitoring of changes, detection and resolution of breaking changes. This includes unit testing
+* Documentation both about interfaces and unintuitive internal workings. This should be automated as much as possible
+
 ## Updating the main repo
 * The idea is to do this about once per week
 * Ideally I should create a script that keeps human intervention to running it and fixing conflicts
