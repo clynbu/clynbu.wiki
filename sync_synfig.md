@@ -27,7 +27,7 @@ You are welcome to create your own development branch(es), and encouraged to mak
 
 1. Pull the remote master branch into the local master branch
 2. Stash local changes on the development branch 
-3. Pull --rebase (fetch & rebase) the local master branch into the development branch. Fix conflicts manually as needed
+3. Rebase the local master branch into the development branch. Fix conflicts manually as needed
 4. Run the available software tests
 5. Fix issues found by tests
 6. Pop the stash. Fix conflicts manually as needed
