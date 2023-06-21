@@ -2,8 +2,8 @@ How to keep this fork up to date
 
 There are at a minimum three branches: upstream, master and working_coz
 * Master is what should be used as a base for development, and for releases. Rebase is never done on this branch 
-* Upstream is the commit from Synfig that master is currently based on. It can only change by being synchronized with it's origin. It's public so everyone can easily keep track of master's base
-* Working_coz is a development branch. It's public so others can see what is being worked on, but others should not base their work on it. Expect the commit history of this branch to be rewritten often, including using git rebase
+* Upstream represents the commit from Synfig that master is currently based on. It can only change by being synchronized with it's origin
+* Working_coz is a development branch. It's public so others can see what is being worked on, but others should not base their work on it. Expect the commit history to be rewritten often
 
 You are welcome to create your own development branch, and encouraged to make it public and to push often. This way people can avoid working on the same task and can provide feedback early. It can be later merged into the master branch
 
@@ -15,6 +15,7 @@ You are welcome to create your own development branch, and encouraged to make it
 ## Updating the master branch from upstream
 * Ideally your current branch has no uncommited changes (working tree changes) and no staged commits (no files in the index). If you don't, you will have to stash them and fix merge conflicts when you pop the stash
 * These steps will rewrite master branch public history by adding Synfig's changes before ours, but will not create new commits (it will reuse the same hash IDs)
+
 1. Pull (fetch and merge) the remote upstream branch into the local one
 2. Checkout the master branch locally
 3. Hard reset the local master branch to the local upstream branch's tip
