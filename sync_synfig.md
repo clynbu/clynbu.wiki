@@ -16,7 +16,7 @@ You are welcome to create your own development branch(es), and encouraged to mak
 * Planned to be done once per week, with a minimum of two days after change monitoring
 
 1. Pull (fetch and merge) the remote upstream branch into the local one
-2. Pull (fetch and merge) the local upstream branch into the master branch. This will create a merge commit, but it's better than rewriting history
+2. Pull (fetch and merge) the local upstream branch into the master branch. This will create a merge commit, but it's better than rewriting history. The commit message should be "sync: merge branch 'upstream' up to commit <seven digit SHA-1 hash>" 
 3. Run unit tests (if there are any) to detect breaking changes. Other kinds of testing may eventually be added
 4. Fix any issues found by the tests
 5. Push local master to remote master
