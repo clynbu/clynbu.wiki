@@ -13,7 +13,7 @@ If code changes makes a test fail, but the tested code receives correct input an
 * If you're not sure the change will be merged
 * If the code is a placeholder
 * If it's planned to be replaced or there are no plans of further changes
-* If you accomplish the same with an exception that files a bug report on behalf of the user, and attempts to continue execution. This requires that the tested section is not environment dependent
+* If you accomplish the same with an exception that files a bug report on behalf of the user, and attempts to continue execution. This requires that the tested section is not environment dependent, and to set a correct state, and revert side-effects
 * For plain get / set functions
 * For third-party code, like libraries
 * If the code has no logic. That means no ifs, switches, formulas, etc.. If in doubt, test
