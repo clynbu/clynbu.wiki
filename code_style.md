@@ -3,4 +3,6 @@
 * TABs for indentation. Where impossible, 4 spaces
     * Synfig's code tends to use TABs instead of spaces, and everyone agrees that consistency is best. However some languages, like Markdown, disallow TABs
 * Allow last C++ ISO standard (C++ 20)
-    * This allows to take advantage of new language features. Undesired features can just be restricted. Compiler extensions should not be used to avoid vendor lock-in
+    * Allows to take advantage of new language features. Undesired features can just be restricted. Compiler extensions should not be used to avoid vendor lock-in
+* Check for errors before running functional code
+    * If an error is thrown, less functional code will have ran, and it will be easier to debug
