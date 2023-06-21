@@ -1,30 +1,36 @@
 How to keep this fork up to date
 
 There are at a minimum three branches: upstream, master and working_coz
-* Master is what should be used as a base for development, and for releases. Rebase is never done on this branch 
-* Upstream represents the commit from Synfig that master is currently based on. It can only change by being synchronized with it's origin
+* Master is what should be used as a base for development, and for releases. History is never rewritten, so there's no rebase, squash or cherry-pick
+* Upstream represents the commit from Synfig that master is currently based on. It can only change by being synchronized with origin
 * Working_coz is a development branch. It's public so others can see what is being worked on, but others should not base their work on it. Expect the commit history to be rewritten often
 
-You are welcome to create your own development branch, and encouraged to make it public and to push often. This way people can avoid working on the same task and can provide feedback early. It can be later merged into the master branch
+You are welcome to create your own development branch(es), and encouraged to make it/them public and to push often. This way people can avoid working on the same task and can provide feedback early. Changes can later be merged into the master branch
 
 ## Monitoring changes
 * To be done once per week
 * Commits to be included are selected
-1. Sync the remote (online) 'upstream' branch with origin
+1. Sync (pull) the remote (online) upstream branch with origin
 
 ## Updating the master branch from upstream
-* Ideally your current branch has no uncommited changes (working tree changes) and no staged commits (no files in the index). If you don't, you will have to stash them and fix merge conflicts when you pop the stash
-* These steps will rewrite master branch public history by adding Synfig's changes before ours, but will not create new commits (it will reuse the same hash IDs)
+* Planned to be done once per week, with a minimum of two days after change monitoring
 
 1. Pull (fetch and merge) the remote upstream branch into the local one
-2. Checkout the master branch locally
-3. Hard reset the local master branch to the local upstream branch's tip
-4. Merge the local development branch into the local master branch. Fix conflicts manually as needed
-5. Unit tests (if there are any) should be run to detect breaking changes. Other kinds of testing may eventually be added
-6. Push the local master branch to remote
-7. Stash local changes on the development branch
-8. Hard reset the local development branch to the master branch's tip 
-9. Pop the stash on the development branch. Fix conflicts manually as needed
+2. Pull (fetch and merge) the local upstream branch into the master branch. This will create a merge commit, but it's better than rewriting history
+3. Run unit tests (if there are any) to detect breaking changes. Other kinds of testing may eventually be added
+4. Fix any issues found by the tests
+5. Push local master to remote master
+6. If there are any issues with the tests themselves, not the functional code, fix them and commit the fixes to remote
+
+## Updating your local development branch from master
+* Ideally your current branch has no uncommited changes (working tree changes) and no staged commits (no files in the index). If you don't, you will have to stash them and fix merge conflicts when you pop the stash
+
+1. Pull the remote master branch into the local master branch
+2. Stash local changes on the development branch 
+3. Pull --rebase (fetch & rebase) the local master branch into the development branch. Fix conflicts manually as needed
+4. Run the available software tests
+5. Fix issues found by tests
+6. Pop the stash. Fix conflicts manually as needed
 
 ## Interface documentation
 * Ideally this documentation would be from upstream. Alternatively, it should be contributed upstream. If upstream won't maintain the documentation, this project should maintain their own documentation about upstream
@@ -32,12 +38,8 @@ You are welcome to create your own development branch, and encouraged to make it
 * This should be automated as much as possible
 * Manual documentation is to be done whenever code changes
 
-## Updating the main repo
-* Planned to be done once per week, with a minimum of two days after change monitoring
-* Ideally it should be scripted. Human intervention should be limited to running the script and fixing conflicts
-
 ### Patching
-Due to the number of changes, fetching and merging is likely to fail, so patches need to be used
+In case fetching and merging fails, patches can be applied
 
 * Record the SHA-1 of the last commit applied, together with it's date and time
 * `git format-patch <SHA-1 of last commit commit> --full-index` creates a patch for each non-merge commit. '--full-index' uses entire blob object names instead of parts, which can prevent some conflicts
