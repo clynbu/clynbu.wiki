@@ -17,7 +17,7 @@ You are welcome to create your own development branch(es), and encouraged to mak
 
 1. Pull (fetch and merge) the remote upstream branch into the local one
 2. Pull (fetch and merge) the local upstream branch into the master branch. This will create a merge commit, but it's better than rewriting history. The commit message should be "sync: merge branch 'upstream' up to commit \<seven digit SHA-1 hash>" 
-3. Run unit tests (if there are any) to detect breaking changes. Other kinds of testing may eventually be added
+3. Run unit tests, if there are any. Other kinds of testing may eventually be added
 4. Fix any issues found by the tests
 5. Push local master to remote master
 6. If there are any issues with the tests themselves, not the functional code, fix them and commit the fixes to remote
