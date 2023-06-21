@@ -12,7 +12,7 @@ You are welcome to create your own development branch, and encouraged to make it
 * Commits to be included are selected
 1. Sync the remote (online) 'upstream' branch with origin
 
-## Merging from upstream
+## Updating the master branch from upstream
 * Ideally your current branch has no uncommited changes (working tree changes) and no staged commits (no files in the index). If you don't, you will have to stash them and fix merge conflicts when you pop the stash
 * These steps will rewrite master branch public history by adding Synfig's changes before ours, but will not create new commits
 1. Pull (fetch and merge) the remote upstream branch into the local one
