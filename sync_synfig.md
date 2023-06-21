@@ -23,7 +23,7 @@ You are welcome to create your own development branch(es), and encouraged to mak
 6. If there are any issues with the tests themselves, not the functional code, fix them and commit the fixes to remote
 
 ## Updating your local development branch from master
-* Ideally your current branch has no uncommited changes (working tree changes) and no staged commits (no files in the index). If you don't, you will have to stash them and fix merge conflicts when you pop the stash
+* Ideally your development branch has no uncommited changes (working tree changes) and no staged commits (no files in the index). If you don't, you will have to stash them and fix merge conflicts when you pop the stash
 
 1. Pull the remote master branch into the local master branch
 2. Stash local changes on the development branch 
