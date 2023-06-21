@@ -5,7 +5,7 @@ How to keep this form up to date
 * Commits to be included are selected, merges that require manual intervention are to be registered
 * Unit tests should be run to detect breaking changes
 * Unit tests are to be created as regressions are found and as code changes, as in test-driven development
-* **Integration, system, user testing and more exists, but I haven't gotten there yet**
+* _**Integration, system, user testing and more exists, but I haven't gotten there yet**_
 
 ## Interface documentation
 * Ideally this documentation would be from upstream. Alternatively, it should be contributed upstream. If upstream won't maintain the documentation, this project should maintain their own documentation about upstream
