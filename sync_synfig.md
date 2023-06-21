@@ -8,12 +8,12 @@ There are at a minimum three branches: upstream, master and working_coz
 You are welcome to create your own development branch(es), and encouraged to make it/them public and to push often. This way people can avoid working on the same task and can provide feedback early. Changes can later be merged into the master branch
 
 ## Monitoring changes
-* To be done once per week
+* To be done once per two weeks
 * Commits to be included are selected
 1. Sync (pull) the remote (online) upstream branch with origin
 
 ## Updating the master branch from upstream
-* Planned to be done once per week, with a minimum of two days after change monitoring
+* Planned to be done once per two weeks, with a minimum of two days after change monitoring
 
 1. Pull (fetch and merge) the remote upstream branch into the local one
 2. Pull (fetch and merge) the local upstream branch into the master branch. This will create a merge commit, but it's better than rewriting history. The commit message should be "sync: merge branch 'upstream' up to commit <seven digit SHA-1 hash>" 
