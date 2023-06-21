@@ -12,6 +12,7 @@
 * [[Installation|installation]]
 * [[Commit style|commit_style]]
 * [[Code style|code_style]]
+* [[Unit testing|unit_testing]]
 * [[User manual]]
 
 ## Contributor documentation
